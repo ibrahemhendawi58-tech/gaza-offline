@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b43">
+<meta name="description" content="Gaza Offline — lightweight, bilingual, offline-first community tools.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Gaza Offline</title>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">انتقل للمحتوى</a>
+<header class="top">
+  <div class="brand"><img src="./assets/icon-192.png" alt="" width="44" height="44"><div><strong>Gaza Offline</strong><small data-i18n="tagline">أدوات يومية، أينما كنت</small></div></div>
+  <div class="top-actions"><span id="connection" class="connection" role="status"></span><button id="language" class="plain" type="button" aria-label="Switch language">English</button></div>
+</header>
+<main id="main" class="shell">
+<section class="hero">
+  <div class="hero-content"><span class="eyebrow"><span class="dot"></span><span data-i18n="localFirst">خصوصيتك أولاً · دون حساب</span></span>
+  <h1 data-i18n="heroTitle">يومك، بأدوات بسيطة.</h1><p data-i18n="heroText">تعلّم، نظّم مواردك، واحفظ ملاحظاتك حتى عندما ينقطع الإنترنت.</p>
+  <button id="install" class="action hero-btn" type="button" hidden data-i18n="install">تثبيت التطبيق</button>
+  <p id="offlineStatus" class="offline-status" role="status"></p></div>
+  <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-a"></div><div class="hill hill-b"></div><div class="little-house"><div class="roof"></div><div class="wall"><i></i><i></i></div></div><span class="art-label">غزة · GAZA</span></div>
+</section>
+<nav class="nav" aria-label="Tools">
+<button class="tab active" data-tab="home" type="button" aria-current="page"><span aria-hidden="true">⌂</span><span data-i18n="home">الرئيسية</span></button>
+<button class="tab" data-tab="learn" type="button"><span aria-hidden="true">▤</span><span data-i18n="learn">التعلّم</span></button>
+<button class="tab" data-tab="water" type="button"><span aria-hidden="true">◈</span><span data-i18n="water">المياه</span></button>
+<button class="tab" data-tab="energy" type="button"><span aria-hidden="true">ϟ</span><span data-i18n="energy">الطاقة</span></button>
+<button class="tab" data-tab="notes" type="button"><span aria-hidden="true">▧</span><span data-i18n="notes">الملاحظات</span></button>
+</nav>
+<section id="home" class="panel">
+<div class="section-head"><h2 data-i18n="tools">أدواتك اليومية</h2><span class="muted" data-i18n="free">مجاني ومفتوح المصدر</span></div>
+<div class="tiles">
+<button class="tile" data-go="learn"><span class="tile-icon learn-color">▤</span><span class="tile-text"><strong data-i18n="learn">التعلّم</strong><small data-i18n="learnDesc">دروس قصيرة وأسئلة تدريبية.</small></span><span class="arrow">‹</span></button>
+<button class="tile" data-go="water"><span class="tile-icon water-color">◈</span><span class="tile-text"><strong data-i18n="water">المياه</strong><small data-i18n="waterDesc">تقدير مدة كفاية المخزون.</small></span><span class="arrow">‹</span></button>
+<button class="tile" data-go="energy"><span class="tile-icon energy-color">ϟ</span><span class="tile-text"><strong data-i18n="energy">الطاقة</strong><small data-i18n="energyDesc">حساب استهلاك الأجهزة.</small></span><span class="arrow">‹</span></button>
+<button class="tile" data-go="notes"><span class="tile-icon notes-color">▧</span><span class="tile-text"><strong data-i18n="notes">الملاحظات</strong><small data-i18n="notesDesc">احفظ معلوماتك على جهازك.</small></span><span class="arrow">‹</span></button>
+</div>
+<div class="privacy-card"><div class="privacy-symbol" aria-hidden="true">◎</div><div><h3 data-i18n="privacyTitle">بياناتك تبقى معك</h3><p data-i18n="privacyText">لا حساب ولا خادم لتخزين بياناتك. احتفظ بنسخة احتياطية من ملاحظاتك لأن مسح بيانات المتصفح قد يحذفها.</p></div><button class="secondary" data-go="notes" data-i18n="backup">نسخ احتياطي</button></div>
+</section>
+<section id="learn" class="panel" hidden>
+<div class="section-head"><h2 data-i18n="learn">التعلّم</h2><span class="muted" data-i18n="learnMeta">3 دروس · متاحة دون إنترنت</span></div>
+<div id="lessons" class="lessons"></div>
+<div class="card quiz"><div class="section-head"><h3 data-i18n="quiz">اختبر معلوماتك</h3><span id="quizProgress" class="muted"></span></div><p id="question" class="question"></p><div id="choices" class="choices"></div><p id="feedback" role="status"></p><button id="nextQuestion" class="action" type="button" data-i18n="next" hidden>التالي</button><button id="resetQuiz" class="secondary" type="button" data-i18n="restart" hidden>إعادة الاختبار</button></div>
+</section>
+<section id="water" class="panel" hidden>
+<div class="section-head"><h2 data-i18n="waterTitle">مخطط مخزون المياه</h2></div>
+<div class="tool-layout"><form id="waterForm" class="card form"><label><span data-i18n="waterStock">المياه المتوفرة (لتر)</span><input id="stock" type="number" step="any" min="0" max="1000000" value="60" required></label><label><span data-i18n="people">عدد الأشخاص</span><input id="people" type="number" min="1" max="10000" value="4" required></label><label><span data-i18n="dailyWater">استهلاك الشخص يوميًا (لتر)</span><input id="dailyWater" type="number" step="any" min="0.001" max="1000000" value="10" required></label><button class="action" type="submit" data-i18n="calculate">احسب</button><p id="waterError" role="status" class="error"></p></form>
+<div id="waterResult" class="card result water-result" aria-live="polite"><span data-i18n="estimatedDays">مدة كفاية المخزون المقدّرة</span><strong id="days">—</strong><span data-i18n="days">يوم</span><hr><span data-i18n="totalDaily">الاستهلاك اليومي الإجمالي</span><b id="waterTotal">—</b><p data-i18n="waterNotice">الأرقام افتراضية وقابلة للتغيير. هذا حساب للمخزون فقط، وليس توصية بكمية آمنة للشرب أو الاستخدام.</p></div></div>
+</section>
+<section id="energy" class="panel" hidden>
+<div class="section-head"><h2 data-i18n="energyTitle">حاسبة استهلاك الطاقة</h2></div>
+<div class="tool-layout"><form id="energyForm" class="card form"><label><span data-i18n="watts">قدرة الجهاز (واط)</span><input id="watts" type="number" step="any" min="0" max="1000000" value="10" required></label><label><span data-i18n="hours">ساعات التشغيل يوميًا</span><input id="hours" type="number" step="any" min="0" max="24" value="5" required></label><label><span data-i18n="quantity">عدد الأجهزة المتماثلة</span><input id="quantity" type="number" min="1" max="10000" value="2" required></label><label><span data-i18n="battery">الطاقة المتاحة (Wh، اختياري)</span><input id="battery" type="number" step="any" min="0" max="1000000000" placeholder="500"></label><button class="action" type="submit" data-i18n="calculate">احسب</button><p id="energyError" class="error" role="status"></p></form>
+<div class="card result energy-result" aria-live="polite"><span data-i18n="energyDaily">الاستهلاك اليومي المقدّر</span><strong id="energyWh">—</strong><span>Wh / <span id="energyKwh">—</span> kWh</span><hr><span data-i18n="batteryHours">زمن تشغيل نظري متواصل</span><b id="batteryHours">—</b><p data-i18n="energyNotice">الحساب نظري، لا يشمل خسائر التحويل أو حدود البطارية. لا تستخدمه لتحديد سلامة التوصيلات أو الشحن.</p></div></div>
+</section>
+<section id="notes" class="panel" hidden>
+<div class="section-head"><h2 data-i18n="notes">الملاحظات</h2><span id="noteCount" class="muted"></span></div>
+<div class="tool-layout notes-layout"><form id="noteForm" class="card form"><h3 id="noteHeading" data-i18n="newNote">ملاحظة جديدة</h3><label><span data-i18n="noteTitle">العنوان</span><input id="noteTitle" maxlength="120" required></label><label><span data-i18n="noteBody">المحتوى</span><textarea id="noteBody" rows="6" maxlength="10000" required></textarea></label><button type="submit" class="action" data-i18n="save">حفظ</button><button id="cancelEdit" type="button" class="secondary" hidden data-i18n="cancel">إلغاء</button><p id="noteStatus" role="status" class="muted"></p></form><div id="notesList" class="notes-list"></div></div>
+<div class="card backup"><h3 data-i18n="backup">نسخ احتياطي</h3><p data-i18n="backupDesc">صدّر ملاحظاتك كملف JSON أو استورد نسخة سابقة. الاستيراد يدمج الملاحظات ولا يستبدلها.</p><div class="buttons"><button id="exportNotes" class="secondary" type="button" data-i18n="export">تصدير الملاحظات</button><label class="secondary file-label"><span data-i18n="import">استيراد الملاحظات</span><input id="importNotes" type="file" accept=".json,application/json"></label></div><p id="backupStatus" class="muted" role="status"></p><p class="small" data-i18n="privacyWarning">تُخزّن الملاحظات محليًا دون تشفير؛ تجنّب المعلومات الحساسة على الأجهزة المشتركة.</p></div>
+</section>
+<footer><span>Gaza Offline · MIT · v1.0.0</span><span data-i18n="footer">مشروع مجتمعي مستقل · لا خدمات طوارئ</span></footer>
+</main>
+</body></html>
